@@ -418,6 +418,84 @@
     cursor: pointer;
   }
 
+  /* Resources & Links list */
+  .res-group {
+    margin-bottom: 24px;
+  }
+  .res-group-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+  }
+  .res-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .res-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .res-main {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .res-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .res-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .res-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .res-note {
+    font-size: 11px;
+    color: var(--warn);
+    margin-top: 3px;
+  }
+  .res-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .res-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+  .res-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(96, 165, 250, 0.08);
+  }
+
   /* reFINE or Not — minimal blind linked 3D arena */
   main.refine-mode {
     padding: 10px 16px 10px;
@@ -605,6 +683,7 @@ const STAGES = [
   { key: "s3", label: "2 · Refiners Matrix" },
   { key: "s4", label: "3 · Texturing & PBR" },
   { key: "compare", label: "⇆ Compare Any 2" },
+  { key: "resources", label: "↗ Resources & Links" },
 ];
 const VIEWS = [
   { key: "front", label: "Front" },
@@ -834,6 +913,192 @@ function wireSlider() {
   stage.addEventListener("pointerup", () => { dragging = false; });
 }
 
+const RESOURCES = [
+  {
+    group: "Stage 1 · Base Generators",
+    items: [
+      {
+        name: "TRELLIS.2",
+        badge: "Single-view",
+        desc: "Fast high-detail base mesh generator by Microsoft (INT8 + BF16 shape VAE in ComfyUI core).",
+        links: [
+          { label: "Hugging Face (Comfy-Org)", url: "https://huggingface.co/Comfy-Org/TRELLIS.2" },
+          { label: "Install Guide", url: "https://go.pixel-artistry.com/Trellis2InstallationGuide" }
+        ]
+      },
+      {
+        name: "Pixal3D (SV & MV)",
+        badge: "Single + 4-View",
+        desc: "Sharp single-view (with MoGe 2 FOV estimation) and 4-view turnaround generator by Tsinghua University & Tencent ARC.",
+        links: [
+          { label: "Hugging Face (Pixal3D)", url: "https://huggingface.co/Comfy-Org/Pixal3D" },
+          { label: "Hugging Face (MoGe 2)", url: "https://huggingface.co/Comfy-Org/MoGe" }
+        ]
+      },
+      {
+        name: "VecShape",
+        badge: "Single-view · Watertight",
+        desc: "DreamTechAI base generator that outputs watertight manifold meshes out of the box (~4.8 GB peak VRAM in INT8).",
+        links: [
+          { label: "GitHub (VecShape)", url: "https://github.com/DreamTechAI/VecShape" },
+          { label: "ComfyUI Nodes", url: "https://github.com/Mstafa-awad/VecShape-ComfyUI-nodes" },
+          { label: "Hugging Face Weights", url: "https://huggingface.co/wushuang98/VecShape" }
+        ]
+      },
+      {
+        name: "Hunyuan3D v2 (MV)",
+        badge: "4-View",
+        desc: "Tencent's multi-view flow-based DiT shape generator using front/left/back/right turnaround views.",
+        links: [
+          { label: "GitHub (Hunyuan3D-2)", url: "https://github.com/Tencent-Hunyuan/Hunyuan3D-2" },
+          { label: "HF (Hunyuan3D-2mv)", url: "https://huggingface.co/tencent/Hunyuan3D-2mv" },
+          { label: "HF (Hunyuan3D-2)", url: "https://huggingface.co/tencent/Hunyuan3D-2" }
+        ]
+      }
+    ]
+  },
+  {
+    group: "Stage 2 · Mesh Refiners & Cleanup",
+    items: [
+      {
+        name: "Direct3D-V3",
+        badge: "Refiner · 1536",
+        desc: "DreamTechAI geometry refiner (Marching Cubes, Sharp-Edges Dual Contouring, and 4-view multiview modes). Stays faithful to input shapes.",
+        links: [
+          { label: "GitHub (DreamTechAI)", url: "https://github.com/DreamTechAI/Direct3D-V3" },
+          { label: "ComfyUI Nodes", url: "https://github.com/Mstafa-awad/Direct3D-V3_Comfyui_Nodes" }
+        ]
+      },
+      {
+        name: "Hi3D v1.0 (SPARC3D)",
+        badge: "Refiner · 512→1536",
+        desc: "High-detail mesh refiner with single-pass 1024 and chained 512→1024→1536 modes; runs in INT8 on 6 GB+ GPUs.",
+        note: "Hi3D Open License v1.0 — commercial outputs allowed.",
+        links: [
+          { label: "GitHub (Hi3D v1.0)", url: "https://github.com/hi3d-official/Hi3Dv1.0" },
+          { label: "ComfyUI Nodes (AeroX)", url: "https://github.com/Aero-Ex/Aero-Ex-ComfyUI-Hi3D" },
+          { label: "HF Weights (INT8/FP16)", url: "https://huggingface.co/Aero-Ex/ComfyUI-Hi3D" }
+        ]
+      },
+      {
+        name: "WTiVo (Watertight Voxel)",
+        badge: "Cleanup",
+        desc: "Fast watertight voxel cleanup node for sealing non-manifold pinholes before refining or decimation.",
+        links: [
+          { label: "GitHub (WTiVo)", url: "https://github.com/Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode" }
+        ]
+      }
+    ]
+  },
+  {
+    group: "Stage 3 · Texturing & PBR",
+    items: [
+      {
+        name: "UltraTex v2",
+        badge: "2K / 4K PBR",
+        desc: "Multi-view 3D texturing with FLUX.2 klein base 9B GGUF (fast_detail and sharp_source + Metallic/Roughness PBR modes).",
+        note: "FLUX.2 klein base 9B uses the FLUX Non-Commercial License.",
+        links: [
+          { label: "ComfyUI Modular Nodes", url: "https://github.com/Mstafa-awad/UltraTex-ComfyUI-nodes" },
+          { label: "HF (Comfy-Org/UltraTex)", url: "https://huggingface.co/Comfy-Org/UltraTex" }
+        ]
+      },
+      {
+        name: "TRELLIS.2 Native Texturing",
+        badge: "2K PBR",
+        desc: "Built-in 3D voxel texturing with albedo + Metallic/Roughness PBR maps.",
+        links: [
+          { label: "Hugging Face (Comfy-Org)", url: "https://huggingface.co/Comfy-Org/TRELLIS.2" }
+        ]
+      }
+    ]
+  },
+  {
+    group: "Shared Models & ComfyUI Tools",
+    items: [
+      {
+        name: "DINOv3 ViT-H+",
+        badge: "Vision Encoder",
+        desc: "Required vision backbone for Direct3D-V3.",
+        note: "Gated on Hugging Face — free account + manual approval required.",
+        links: [
+          { label: "Hugging Face (Meta)", url: "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m" }
+        ]
+      },
+      {
+        name: "BiRefNet",
+        badge: "BG Removal",
+        desc: "Background removal model used to isolate subjects from input images.",
+        links: [
+          { label: "Hugging Face (Comfy-Org)", url: "https://huggingface.co/Comfy-Org/BiRefNet" }
+        ]
+      },
+      {
+        name: "ComfyUI-GGUF",
+        badge: "Loader",
+        desc: "Loads quantized GGUF backbones (used by UltraTex FLUX.2 & Qwen3-8B).",
+        links: [
+          { label: "GitHub (city96)", url: "https://github.com/city96/ComfyUI-GGUF" }
+        ]
+      },
+      {
+        name: "ComfyUI-KJNodes",
+        badge: "Utility",
+        desc: "Helper nodes used in the PixelArtistry Direct3D-V3 / UltraTex workflows.",
+        links: [
+          { label: "GitHub (kijai)", url: "https://github.com/kijai/ComfyUI-KJNodes" }
+        ]
+      },
+      {
+        name: "ComfyUI-Easy-Install",
+        badge: "Installer",
+        desc: "One-click portable ComfyUI setup recommended for these workflows.",
+        links: [
+          { label: "GitHub (Tavris1)", url: "https://github.com/Tavris1/ComfyUI-Easy-Install" }
+        ]
+      },
+      {
+        name: "PixelArtistry",
+        badge: "Guides & Videos",
+        desc: "Tutorials, benchmarks, and workflow packs behind this comparison gallery.",
+        links: [
+          { label: "YouTube", url: "https://www.youtube.com/@PixelArtistry_" },
+          { label: "Newsletter", url: "https://go.pixel-artistry.com/newsletter" },
+          { label: "Workflow Pack Waitlist", url: "https://go.pixel-artistry.com/Trellis2WorkflowPackWaitlist" }
+        ]
+      }
+    ]
+  }
+];
+
+function renderResources() {
+  const groupsHtml = RESOURCES.map(g => {
+    const rows = g.items.map(it => {
+      const links = it.links.map(l =>
+        `<a class="res-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
+      ).join("");
+      const note = it.note ? `<div class="res-note">${it.note}</div>` : "";
+      return `
+        <div class="res-row">
+          <div class="res-main">
+            <div class="res-name-row">
+              <span class="res-name">${it.name}</span>
+              <span class="badge badge-info">${it.badge}</span>
+            </div>
+            <div class="res-desc">${it.desc}</div>
+            ${note}
+          </div>
+          <div class="res-links">${links}</div>
+        </div>`;
+    }).join("");
+    return `<div class="res-group"><h3 class="res-group-title">${g.group}</h3><div class="res-list">${rows}</div></div>`;
+  }).join("");
+  return `
+    <h2 class="section-title">↗ Resources & Links</h2>
+    <p class="section-sub">Official repositories, model weights, ComfyUI nodes, and guides for everything benchmarked in this gallery.</p>
+    ${groupsHtml}`;
+}
+
 function render() {
   if (window._disposeRefineViewers) {
     window._disposeRefineViewers();
@@ -842,7 +1107,11 @@ function render() {
   const refSection = document.querySelector(".ref-strip");
   const viewBtns = document.getElementById("viewBtns");
   const mainEl = document.querySelector("main");
-  if (state.stage === "refine") {
+  if (state.stage === "resources") {
+    mainEl.classList.remove("refine-mode");
+    refSection.style.display = "none";
+    viewBtns.style.visibility = "hidden";
+  } else if (state.stage === "refine") {
     const hdr = document.querySelector("header");
     if (hdr) document.documentElement.style.setProperty("--header-h", hdr.offsetHeight + "px");
     mainEl.classList.add("refine-mode");
@@ -858,6 +1127,7 @@ function render() {
   if (state.stage === "s1") c.innerHTML = renderStage1();
   else if (state.stage === "s3") c.innerHTML = renderStage3();
   else if (state.stage === "s4") c.innerHTML = renderStage4();
+  else if (state.stage === "resources") c.innerHTML = renderResources();
   else if (state.stage === "refine") {
     c.innerHTML = renderRefineShell();
     if (window._mountRefineArena) window._mountRefineArena();
