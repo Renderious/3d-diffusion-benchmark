@@ -232,6 +232,7 @@
   .badge-ok { background: rgba(52, 211, 153, 0.14); color: var(--accent-2); border: 1px solid rgba(52, 211, 153, 0.35); }
   .badge-no { background: rgba(248, 113, 113, 0.12); color: var(--bad); border: 1px solid rgba(248, 113, 113, 0.3); }
   .badge-info { background: rgba(96, 165, 250, 0.12); color: var(--accent); border: 1px solid rgba(96, 165, 250, 0.3); }
+.badge-warn { background: rgba(251, 191, 36, 0.12); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.35); }
   a.glb-link {
     color: var(--accent);
     text-decoration: none;
@@ -920,6 +921,8 @@ const RESOURCES = [
       {
         name: "TRELLIS.2",
         badge: "Single-view",
+        license: "MIT",
+        licenseType: "ok",
         desc: "Fast high-detail base mesh generator by Microsoft (INT8 + BF16 shape VAE in ComfyUI core).",
         links: [
           { label: "Hugging Face (Comfy-Org)", url: "https://huggingface.co/Comfy-Org/TRELLIS.2" },
@@ -929,6 +932,8 @@ const RESOURCES = [
       {
         name: "Pixal3D (SV & MV)",
         badge: "Single + 4-View",
+        license: "MIT",
+        licenseType: "ok",
         desc: "Sharp single-view (with MoGe 2 FOV estimation) and 4-view turnaround generator by Tsinghua University & Tencent ARC.",
         links: [
           { label: "Hugging Face (Pixal3D)", url: "https://huggingface.co/Comfy-Org/Pixal3D" },
@@ -938,6 +943,8 @@ const RESOURCES = [
       {
         name: "VecShape",
         badge: "Single-view · Watertight",
+        license: "MIT",
+        licenseType: "ok",
         desc: "DreamTechAI base generator that outputs watertight manifold meshes out of the box (~4.8 GB peak VRAM in INT8).",
         links: [
           { label: "GitHub (VecShape)", url: "https://github.com/DreamTechAI/VecShape" },
@@ -948,6 +955,8 @@ const RESOURCES = [
       {
         name: "Hunyuan3D v2 (MV)",
         badge: "4-View",
+        license: "Tencent Community License",
+        licenseType: "warn",
         desc: "Tencent's multi-view flow-based DiT shape generator using front/left/back/right turnaround views.",
         links: [
           { label: "GitHub (Hunyuan3D-2)", url: "https://github.com/Tencent-Hunyuan/Hunyuan3D-2" },
@@ -963,7 +972,10 @@ const RESOURCES = [
       {
         name: "Direct3D-V3",
         badge: "Refiner · 1536",
+        license: "MIT (requires DINOv3)",
+        licenseType: "warn",
         desc: "DreamTechAI geometry refiner (Marching Cubes, Sharp-Edges Dual Contouring, and 4-view multiview modes). Stays faithful to input shapes.",
+        note: "Model & nodes are MIT, but DINOv3 ViT-H+ is gated under Meta's custom DINOv3 License.",
         links: [
           { label: "GitHub (DreamTechAI)", url: "https://github.com/DreamTechAI/Direct3D-V3" },
           { label: "ComfyUI Nodes", url: "https://github.com/Mstafa-awad/Direct3D-V3_Comfyui_Nodes" }
@@ -972,8 +984,10 @@ const RESOURCES = [
       {
         name: "Hi3D v1.0 (SPARC3D)",
         badge: "Refiner · 512→1536",
+        license: "Hi3D Open License v1.0",
+        licenseType: "warn",
         desc: "High-detail mesh refiner with single-pass 1024 and chained 512→1024→1536 modes; runs in INT8 on 6 GB+ GPUs.",
-        note: "Hi3D Open License v1.0 — commercial outputs allowed.",
+        note: "Commercial outputs allowed; separate license only if embedding Hi3D (>200K MAU or $1M/mo revenue).",
         links: [
           { label: "GitHub (Hi3D v1.0)", url: "https://github.com/hi3d-official/Hi3Dv1.0" },
           { label: "ComfyUI Nodes (AeroX)", url: "https://github.com/Aero-Ex/Aero-Ex-ComfyUI-Hi3D" },
@@ -983,6 +997,8 @@ const RESOURCES = [
       {
         name: "WTiVo (Watertight Voxel)",
         badge: "Cleanup",
+        license: "GPL-3.0",
+        licenseType: "ok",
         desc: "Fast watertight voxel cleanup node for sealing non-manifold pinholes before refining or decimation.",
         links: [
           { label: "GitHub (WTiVo)", url: "https://github.com/Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode" }
@@ -994,18 +1010,34 @@ const RESOURCES = [
     group: "Stage 3 · Texturing & PBR",
     items: [
       {
-        name: "UltraTex v2",
+        name: "UltraTex v2 (9B)",
         badge: "2K / 4K PBR",
+        license: "FLUX Non-Commercial",
+        licenseType: "no",
         desc: "Multi-view 3D texturing with FLUX.2 klein base 9B GGUF (fast_detail and sharp_source + Metallic/Roughness PBR modes).",
-        note: "FLUX.2 klein base 9B uses the FLUX Non-Commercial License.",
+        note: "Nodes are GPL-3.0, but FLUX.2 klein base 9B uses the FLUX Non-Commercial License.",
         links: [
           { label: "ComfyUI Modular Nodes", url: "https://github.com/Mstafa-awad/UltraTex-ComfyUI-nodes" },
           { label: "HF (Comfy-Org/UltraTex)", url: "https://huggingface.co/Comfy-Org/UltraTex" }
         ]
       },
       {
+        name: "GameAsset-Tex-4B (Open-Source Alternative)",
+        badge: "2K PBR · Not Yet Benchmarked",
+        license: "Apache-2.0 / MIT",
+        licenseType: "ok",
+        desc: "Community multi-view PBR texturing LoRA built on FLUX.2 [klein] base 4B (~8.3 GB VRAM FP8 / ~11.9 GB BF16). Drop-in Apache-2.0 alternative to FLUX.2 9B.",
+        links: [
+          { label: "Hugging Face (Weights)", url: "https://huggingface.co/GameAsset-dev/GameAsset-Tex-4B" },
+          { label: "GitHub (Nodes)", url: "https://github.com/studie-tech/GameAsset-Tex-4B" },
+          { label: "HF (FLUX.2 klein 4B Base)", url: "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B" }
+        ]
+      },
+      {
         name: "TRELLIS.2 Native Texturing",
         badge: "2K PBR",
+        license: "MIT",
+        licenseType: "ok",
         desc: "Built-in 3D voxel texturing with albedo + Metallic/Roughness PBR maps.",
         links: [
           { label: "Hugging Face (Comfy-Org)", url: "https://huggingface.co/Comfy-Org/TRELLIS.2" }
@@ -1019,6 +1051,8 @@ const RESOURCES = [
       {
         name: "DINOv3 ViT-H+",
         badge: "Vision Encoder",
+        license: "Meta DINOv3 (Gated)",
+        licenseType: "warn",
         desc: "Required vision backbone for Direct3D-V3.",
         note: "Gated on Hugging Face — free account + manual approval required.",
         links: [
@@ -1028,6 +1062,8 @@ const RESOURCES = [
       {
         name: "BiRefNet",
         badge: "BG Removal",
+        license: "MIT",
+        licenseType: "ok",
         desc: "Background removal model used to isolate subjects from input images.",
         links: [
           { label: "Hugging Face (Comfy-Org)", url: "https://huggingface.co/Comfy-Org/BiRefNet" }
@@ -1036,6 +1072,8 @@ const RESOURCES = [
       {
         name: "ComfyUI-GGUF",
         badge: "Loader",
+        license: "Apache-2.0",
+        licenseType: "ok",
         desc: "Loads quantized GGUF backbones (used by UltraTex FLUX.2 & Qwen3-8B).",
         links: [
           { label: "GitHub (city96)", url: "https://github.com/city96/ComfyUI-GGUF" }
@@ -1044,6 +1082,8 @@ const RESOURCES = [
       {
         name: "ComfyUI-KJNodes",
         badge: "Utility",
+        license: "GPL-3.0",
+        licenseType: "ok",
         desc: "Helper nodes used in the PixelArtistry Direct3D-V3 / UltraTex workflows.",
         links: [
           { label: "GitHub (kijai)", url: "https://github.com/kijai/ComfyUI-KJNodes" }
@@ -1052,6 +1092,8 @@ const RESOURCES = [
       {
         name: "ComfyUI-Easy-Install",
         badge: "Installer",
+        license: "Open Source",
+        licenseType: "ok",
         desc: "One-click portable ComfyUI setup recommended for these workflows.",
         links: [
           { label: "GitHub (Tavris1)", url: "https://github.com/Tavris1/ComfyUI-Easy-Install" }
@@ -1060,6 +1102,8 @@ const RESOURCES = [
       {
         name: "PixelArtistry",
         badge: "Guides & Videos",
+        license: "",
+        licenseType: "",
         desc: "Tutorials, benchmarks, and workflow packs behind this comparison gallery.",
         links: [
           { label: "YouTube", url: "https://www.youtube.com/@PixelArtistry_" },
@@ -1077,6 +1121,9 @@ function renderResources() {
       const links = it.links.map(l =>
         `<a class="res-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
       ).join("");
+      const licBadge = it.license
+        ? `<span class="badge badge-${it.licenseType || 'info'}">${it.license}</span>`
+        : "";
       const note = it.note ? `<div class="res-note">${it.note}</div>` : "";
       return `
         <div class="res-row">
@@ -1084,6 +1131,7 @@ function renderResources() {
             <div class="res-name-row">
               <span class="res-name">${it.name}</span>
               <span class="badge badge-info">${it.badge}</span>
+              ${licBadge}
             </div>
             <div class="res-desc">${it.desc}</div>
             ${note}
@@ -1093,9 +1141,17 @@ function renderResources() {
     }).join("");
     return `<div class="res-group"><h3 class="res-group-title">${g.group}</h3><div class="res-list">${rows}</div></div>`;
   }).join("");
+  const legend = `
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-size:12px;color:var(--muted);">
+      <span>License key:</span>
+      <span class="badge badge-ok">OSI Open Source (MIT / Apache-2.0 / GPL-3.0)</span>
+      <span class="badge badge-warn">Custom / Gated / Conditional</span>
+      <span class="badge badge-no">Non-Commercial</span>
+    </div>`;
   return `
     <h2 class="section-title">↗ Resources & Links</h2>
-    <p class="section-sub">Official repositories, model weights, ComfyUI nodes, and guides for everything benchmarked in this gallery.</p>
+    <p class="section-sub">Official repositories, model weights, ComfyUI nodes, licenses, and guides for everything benchmarked in this gallery (plus open-source alternatives).</p>
+    ${legend}
     ${groupsHtml}`;
 }
 
